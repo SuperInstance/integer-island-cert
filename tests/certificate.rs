@@ -306,10 +306,17 @@ fn a_document_that_is_not_a_certificate_is_refused() {
 
 #[test]
 fn the_crate_forbids_unsafe_code_and_declares_its_msrv() {
+    // Contract corrected in 0.1.1 (stale-test repair): the manifest declares
+    // rust-version 1.75 — the composed organs' maximum (determinism-cert 0.1.3
+    // requires 1.75; honest-core 0.1.2 requires 1.70) — and publish = true.
+    // unsafe_code is forbidden twice: [lints.rust] in the manifest and the
+    // crate-level attribute below.
     let manifest = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml"))
         .expect("the manifest reads");
-    assert!(manifest.contains("rust-version = \"1.70\""), "{manifest}");
-    assert!(manifest.contains("publish = false"), "{manifest}");
+    assert!(manifest.contains("rust-version = \"1.75\""), "{manifest}");
+    assert!(manifest.contains("publish = true"), "{manifest}");
+    assert!(manifest.contains("[lints.rust]"), "{manifest}");
+    assert!(manifest.contains("unsafe_code = \"forbid\""), "{manifest}");
     let lib = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/lib.rs"))
         .expect("the library reads");
     assert!(lib.contains("#![forbid(unsafe_code)]"), "{lib}");

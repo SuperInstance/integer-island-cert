@@ -1,0 +1,115 @@
+ROOTGATE integer-island-cert msrv=1.75.0 feat=none src=/home/proart/tmp/ci-repair-integer-island-cert/candidate
+--- prereg sidecars
+--- prereg md hashes
+=== stable_test
+   Compiling determinism-cert v0.1.3
+   Compiling honest-core v0.1.2
+   Compiling integer-island-cert v0.1.1 (/home/proart/tmp/rootgate/integer-island-cert)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.84s
+     Running unittests src/lib.rs (target/debug/deps/integer_island_cert-765cc315b68a2093)
+
+running 8 tests
+test derive::tests::fnv1a64_matches_the_reference_vectors ... ok
+test derive::tests::the_int_inputs_are_in_range_and_seed_dependent ... ok
+test derive::tests::splitmix64_matches_the_reference_stream ... ok
+test derive::tests::the_reduction_is_order_independent_because_integers_are_exact ... ok
+test golden::tests::the_pinned_sum_is_the_pinned_bits ... ok
+test golden::tests::the_hex_renderings_match_the_upstream_lane ... ok
+test golden::tests::the_upstream_ulp_metric_is_the_double_spacing_one ... ok
+test derive::tests::the_int8_product_is_exact_integer_arithmetic ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/certificate.rs (target/debug/deps/certificate-123b1a8bad4907d0)
+
+running 17 tests
+test a_document_that_is_not_a_certificate_is_refused ... ok
+test the_crate_forbids_unsafe_code_and_declares_its_msrv ... ok
+test the_seeds_reproduce_the_pinned_measurement ... ok
+test the_certificate_names_the_device_and_the_class ... ok
+test the_float_control_fails_the_bitwise_claim ... ok
+test the_certificate_carries_no_floats ... ok
+test an_altered_certificate_fails_its_integrity_digest ... ok
+test the_claim_class_is_never_trusted ... ok
+test a_float_control_that_stops_discriminating_is_refused ... ok
+test every_arm_carries_its_launch_observations ... ok
+test the_summary_pairs_every_rate_with_its_denominator ... ok
+test the_stored_verdict_is_never_trusted ... ok
+test the_genuine_record_verifies_as_bit_identical ... ok
+test a_forged_bit_identical_float_claim_is_refused ... ok
+test the_certificate_round_trips_through_text ... ok
+test an_int8_mma_record_that_disagrees_with_the_oracle_fails_the_class ... ok
+test a_divergent_int8_mma_launch_fails_the_bit_identical_class ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+   Doc-tests integer_island_cert
+
+running 2 tests
+test src/lib.rs - ReadmeDoctests (line 114) ... ok
+test src/lib.rs - (line 51) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+
+stable_test_EXIT=0
+=== msrv_test
+warning: unused manifest key: package.autolib
+   Compiling determinism-cert v0.1.3
+   Compiling honest-core v0.1.2
+   Compiling integer-island-cert v0.1.1 (/home/proart/tmp/rootgate/integer-island-cert)
+    Finished test [unoptimized + debuginfo] target(s) in 2.21s
+     Running unittests src/lib.rs (target/debug/deps/integer_island_cert-2fd0ceac51d03d2b)
+
+running 8 tests
+test derive::tests::fnv1a64_matches_the_reference_vectors ... ok
+test derive::tests::splitmix64_matches_the_reference_stream ... ok
+test derive::tests::the_reduction_is_order_independent_because_integers_are_exact ... ok
+test derive::tests::the_int_inputs_are_in_range_and_seed_dependent ... ok
+test golden::tests::the_hex_renderings_match_the_upstream_lane ... ok
+test golden::tests::the_pinned_sum_is_the_pinned_bits ... ok
+test golden::tests::the_upstream_ulp_metric_is_the_double_spacing_one ... ok
+test derive::tests::the_int8_product_is_exact_integer_arithmetic ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/certificate.rs (target/debug/deps/certificate-da73bda52801a81f)
+
+running 17 tests
+test a_document_that_is_not_a_certificate_is_refused ... ok
+test the_crate_forbids_unsafe_code_and_declares_its_msrv ... ok
+test the_seeds_reproduce_the_pinned_measurement ... ok
+test the_certificate_names_the_device_and_the_class ... ok
+test an_altered_certificate_fails_its_integrity_digest ... ok
+test the_float_control_fails_the_bitwise_claim ... ok
+test the_certificate_carries_no_floats ... ok
+test the_claim_class_is_never_trusted ... ok
+test a_forged_bit_identical_float_claim_is_refused ... ok
+test the_stored_verdict_is_never_trusted ... ok
+test the_certificate_round_trips_through_text ... ok
+test the_genuine_record_verifies_as_bit_identical ... ok
+test every_arm_carries_its_launch_observations ... ok
+test an_int8_mma_record_that_disagrees_with_the_oracle_fails_the_class ... ok
+test a_divergent_int8_mma_launch_fails_the_bit_identical_class ... ok
+test a_float_control_that_stops_discriminating_is_refused ... ok
+test the_summary_pairs_every_rate_with_its_denominator ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+   Doc-tests integer_island_cert
+
+running 2 tests
+test src/lib.rs - ReadmeDoctests (line 114) ... ok
+test src/lib.rs - (line 51) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+msrv_test_EXIT=0
+=== clippy1101
+    Checking honest-core v0.1.2
+    Checking determinism-cert v0.1.3
+    Checking integer-island-cert v0.1.1 (/home/proart/tmp/rootgate/integer-island-cert)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.47s
+clippy1101_EXIT=0
+=== fmt
+fmt_EXIT=0
+SUMMARY integer-island-cert feat=none stable=0 msrv=0 clippy=0 fmt=0 prereg=0
